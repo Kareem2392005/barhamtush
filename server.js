@@ -169,6 +169,7 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 <div id=catView style="display:none">
 <button onclick="backHome()" style="background:#0b2f23;color:#fff;padding:10px 18px;border:none;border-radius:20px;margin-bottom:15px;cursor:pointer">⬅ رجوع للرئيسية</button>
 <h2 id=catTitle style="color:#0b2f23"></h2>
+<button id=addInCatBtn onclick="goAdd()" style="background:#f2c14e;color:#0b2f23;padding:12px 18px;border:none;border-radius:12px;font-weight:900;width:100%;margin-bottom:15px;cursor:pointer;font-size:16px">+ سجل هنا ✅</button>
 <div id=catList></div>
 </div>
 <div id=homeView>
@@ -213,6 +214,7 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 <footer>برهمتوش - صنع بحب لأهل البلد 💚 | 2026</footer>
 <script>
 let DATA = { doctors:[], shops:[], tuk:[], jobs:[], news:[], pharmacy:[], workers:[], teachers:[], mobiles:[], restaurants:[], barbers:[], bakeries:[], clothes:[], mechanics:[], vets:[], nurseries:[], cafes:[], carwash:[], studios:[], attar:[], gold:[], libraries:[], shoes:[], gaming:[] };
+let currentCat = 'doctors';
 fetch('/api/data').then(r=>r.json()).then(d=>{DATA={...DATA, ...d};}).catch(()=>{});
 let savedUser = JSON.parse(localStorage.getItem('user')||'null');
 if(savedUser){
@@ -223,13 +225,24 @@ function filterCards(){
   document.querySelectorAll('.card').forEach(c=>{ let txt = c.innerText.toLowerCase(); c.style.display = txt.includes(q) ? 'block' : 'none'; });
 }
 function show(k){
+  currentCat = k;
   let titles={ doctors:'دكاترة برهمتوش 🩺',shops:'محلات برهمتوش 🛒', tuk:'سواقين التكاتك 🛺',jobs:'شغل ووظايف 💼', news:'أخبار البلد 📰',mechanics:'ميكانيكيين 🛠️', pharmacy:'صيدليات 💊',workers:'صنايعية 🧰', teachers:'مدرسين 📚',mobiles:'موبايلات 📱', restaurants:'مطاعم 🍽️',barbers:'حلاقين 💈', bakeries:'مخابز 🍞',clothes:'محلات لبس 👕', vets:'دكاترة بيطري 🐾',nurseries:'حضانات 🍼', cafes:'كافيهات ☕',carwash:'مغسلة سيارات 🚗', studios:'ستوديو تصوير 📸',attar:'عطارة 🌿', gold:'محلات دهب 💍',libraries:'مكتبات 📖', shoes:'أحذية وشنط 👟',gaming:'بلايستيشن 🎮'};
+  let addLabels={ doctors:'+ سجل كدكتور هنا 🩺', tuk:'+ سجل كسواق توكتوك هنا 🛺', shops:'+ سجل محلك هنا 🛒', jobs:'+ سجل شغل هنا 💼', news:'+ سجل خبر هنا 📰', pharmacy:'+ سجل صيدلية هنا 💊', workers:'+ سجل كصنايعي هنا 🧰', teachers:'+ سجل كمدرس هنا 📚', mobiles:'+ سجل محل موبايلات هنا 📱', restaurants:'+ سجل مطعمك هنا 🍽️', barbers:'+ سجل كحلاق هنا 💈', bakeries:'+ سجل مخبزك هنا 🍞', clothes:'+ سجل محل لبس هنا 👕', vets:'+ سجل كدكتور بيطري هنا 🐾', nurseries:'+ سجل حضانة هنا 🍼', cafes:'+ سجل كافيه هنا ☕', carwash:'+ سجل مغسلة هنا 🚗', studios:'+ سجل ستوديو هنا 📸', attar:'+ سجل عطارة هنا 🌿', gold:'+ سجل محل دهب هنا 💍', libraries:'+ سجل مكتبة هنا 📖', mechanics:'+ سجل كميكانيكي هنا 🛠️', shoes:'+ سجل محل أحذية هنا 👟', gaming:'+ سجل بلايستيشن هنا 🎮'};
   let arr = DATA[k]||[];
   document.getElementById('homeView').style.display='none';
   document.getElementById('catView').style.display='block';
   document.getElementById('catTitle').innerText = titles[k]||k;
+  document.getElementById('addInCatBtn').innerText = addLabels[k] || '+ سجل هنا ✅';
   document.getElementById('catList').innerHTML = arr.map(x=>'<div class=item><b>'+(x.title||x.name)+'</b><span>'+(x.phone||'')+'</span><p>'+(x.text||x.desc||'')+'</p><a href="tel:'+(x.phone||'')+'">اتصل 📞</a> <a href="https://wa.me/2'+(x.phone||'').replace(/^0/,'')+'" target="_blank">واتساب 💬</a></div>').join('') || '<div class=item>لسه مفيش حد هنا، سجل انت اول واحد!</div>';
   window.scrollTo(0,0);
+}
+function goAdd(){
+  backHome();
+  setTimeout(()=>{
+    let sel = document.getElementById('cat');
+    if(sel) sel.value = currentCat;
+    document.getElementById('add').scrollIntoView({behavior:'smooth'});
+  }, 100);
 }
 function backHome(){ document.getElementById('catView').style.display='none'; document.getElementById('homeView').style.display='block'; window.scrollTo(0,0); }
 async function addData(){
