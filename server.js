@@ -137,9 +137,9 @@ res.send(`
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%);color:#222}
-header{background:#0b2f23;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-header b{font-size:18px;white-space:nowrap} header b span{color:#f2c14e;font-size:14px}
-header a{color:#fff;text-decoration:none;background:#f2c14e;color:#0b2f23;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap}
+header{background:#0b2f23;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header b{font-size:18px;line-height:1;white-space:nowrap} header b span{color:#f2c14e;font-size:14px}
+header a{color:#0b2f23;background:#f2c14e;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px;line-height:1;white-space:nowrap;display:flex;align-items:center}
 .hero{display:flex;align-items:center;background:linear-gradient(to left,rgba(11,47,35,0.95) 40%,rgba(11,47,35,0.2)),url('https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/village.jpg');background-size:cover;background-position:center 30%;background-color:#0b2f23;color:#fff;padding:55px 5%;min-height:420px}
 .hero h1{font-size:42px;margin:0} .hero p{font-size:18px;opacity:.9}
 .wrap{padding:20px 5%;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%)}
@@ -162,7 +162,7 @@ header a{color:#fff;text-decoration:none;background:#f2c14e;color:#0b2f23;paddin
 .form select option{padding:12px;background:#fff;color:#0b2f23}
 footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:30px}
 </style></head><body>
-<header><b>برهمتوش <span>| barahmtush.eg</span></b><div id=headerBtns style="display:flex;gap:6px;flex-wrap:wrap"><a href="#add">+ سجل</a><a id=loginBtn href="/login" style="background:#fff;color:#0b2f23">دخول 👤</a></div></header>
+<header><b>برهمتوش <span>| barahmtush.eg</span></b><div id=headerBtns style="display:flex;gap:6px;align-items:center"><a href="#add">+ سجل</a><a id=loginBtn href="/login" style="background:#fff;color:#0b2f23">دخول 👤</a></div></header>
 <div class=hero><div><h1>برهمتوش 💚</h1><p>كل خدمات بلدنا في مكان واحد - دكاترة، محلات، تكاتك، شغل وأخبار</p></div></div>
 <div class=wrap>
 <input id=search oninput="filterCards()" placeholder="🔍 دور على أي خدمة... دكتور، محل، توكتوك" style="width:100%;padding:14px;border-radius:14px;border:0;margin-bottom:10px;font-size:16px">
@@ -216,7 +216,7 @@ let DATA = { doctors:[], shops:[], tuk:[], jobs:[], news:[], pharmacy:[], worker
 fetch('/api/data').then(r=>r.json()).then(d=>{DATA={...DATA, ...d};}).catch(()=>{});
 let savedUser = JSON.parse(localStorage.getItem('user')||'null');
 if(savedUser){
-  document.getElementById('headerBtns').innerHTML = '<a href="#add">+ سجل</a><span style="background:#fff;color:#0b2f23;padding:7px 10px;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap">👤 '+savedUser.name.split(' ')[0]+'</span><a href="#" onclick="localStorage.removeItem(\\'user\\');location.reload();return false;" style="background:#ff5c5c;color:#fff">خروج</a>';
+  document.getElementById('headerBtns').innerHTML = '<a href="#add">+ سجل</a><span style="background:#fff;color:#0b2f23;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:13px;line-height:1;display:flex;align-items:center">👤 '+savedUser.name.split(' ')[0]+'</span><a href="#" onclick="localStorage.removeItem(\\'user\\');location.reload();return false;" style="background:none;color:#ccc;padding:0;font-size:13px;font-weight:normal">خروج</a>';
 }
 function filterCards(){
   let q = document.getElementById('search').value.toLowerCase();
