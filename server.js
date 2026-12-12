@@ -140,7 +140,7 @@ body{margin:0;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%);color:#
 header{background:#0b2f23;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 header b{font-size:22px} header b span{color:#f2c14e}
 header a{color:#fff;text-decoration:none;background:#f2c14e;color:#0b2f23;padding:8px 14px;border-radius:20px;font-weight:bold}
-.hero{display:flex;align-items:center;background:linear-gradient(to left,rgba(11,47,35,0.95) 40%,rgba(11,47,35,0.2)),url('/images/village.jpg');background-size:cover;background-position:center 30%;background-color:#0b2f23;color:#fff;padding:55px 5%;min-height:420px}
+.hero{display:flex;align-items:center;background:linear-gradient(to left,rgba(11,47,35,0.95) 40%,rgba(11,47,35,0.2)),url('https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/village.jpg');background-size:cover;background-position:center 30%;background-color:#0b2f23;color:#fff;padding:55px 5%;min-height:420px}
 .hero h1{font-size:42px;margin:0} .hero p{font-size:18px;opacity:.9}
 .wrap{padding:20px 5%;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin:20px 0}
@@ -173,30 +173,30 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 </div>
 <div id=homeView>
 <div class=grid>
-<div class=card onclick="show('doctors')"><img src="/images/doctor.jpg"><b>دكاترة</b><p>دكاترة برهمتوش</p></div>
-<div class=card onclick="show('tuk')"><img src="/images/tuk.jpg"><b>سواقين التكاتك</b><p>تكاتك برهمتوش</p></div>
-<div class=card onclick="show('shops')"><img src="/images/shop.jpg"><b>محلات</b><p>محلات برهمتوش</p></div>
-<div class=card onclick="show('jobs')"><img src="/images/job.jpg"><b>شغل</b><p>شغل ووظايف</p></div>
-<div class=card onclick="show('news')"><img src="/images/news.jpg"><b>أخبار البلد</b><p>اخبار برهمتوش</p></div>
-<div class=card onclick="show('pharmacy')"><img src="/images/pharmacy.jpg"><b>صيدليات</b><p>صيدليات برهمتوش</p></div>
-<div class=card onclick="show('workers')"><img src="/images/workers.jpg"><b>صنايعية</b><p>سباك، كهربائي، نجار</p></div>
-<div class=card onclick="show('teachers')"><img src="/images/teacher.jpg"><b>مدرسين</b><p>مدرسين ودروس برهمتوش</p></div>
-<div class=card onclick="show('restaurants')"><img src="/images/restaurant.jpg"><b>مطاعم وأكل</b><p>مطاعم برهمتوش</p></div>
-<div class=card onclick="show('barbers')"><img src="/images/barber.jpg"><b>حلاقين وكوافيرات</b><p>حلاقين برهمتوش</p></div>
-<div class=card onclick="show('mobiles')"><img src="/images/mobile.jpg"><b>موبايلات</b><p>بيع وصيانة موبايلات</p></div>
-<div class=card onclick="show('bakeries')"><img src="/images/bakery.jpg"><b>مخابز وأفران</b><p>عيش ومخبوزات</p></div>
-<div class=card onclick="show('clothes')"><img src="/images/clothes.jpg"><b>محلات لبس</b><p>لبس رجالي وحريمي واطفال</p></div>
-<div class=card onclick="show('vets')"><img src="/images/vet.jpg"><b>بيطري</b><p>دكاترة بهايم وطيور</p></div>
-<div class=card onclick="show('nurseries')"><img src="/images/nursery.jpg"><b>حضانات</b><p>حضانات واطفال</p></div>
-<div class=card onclick="show('cafes')"><img src="/images/cafe.jpg"><b>كافيهات وعصير</b><p>قهاوي وكافيهات</p></div>
-<div class=card onclick="show('carwash')"><img src="/images/carwash.jpg"><b>مغسلة سيارات</b><p>غسيل عربيات وتكاتك</p></div>
-<div class=card onclick="show('studios')"><img src="/images/studio.jpg"><b>ستوديو تصوير</b><p>تصوير افراح وبطايق</p></div>
-<div class=card onclick="show('attar')"><img src="/images/attar.jpg"><b>عطارة</b><p>عطارة واعشاب</p></div>
-<div class=card onclick="show('gold')"><img src="/images/gold.jpg"><b>محلات دهب</b><p>دهب وفضة</p></div>
-<div class=card onclick="show('libraries')"><img src="/images/library.jpg"><b>مكتبات</b><p>كتب وادوات مدرسية</p></div>
-<div class=card onclick="show('mechanics')"><img src="/images/mechanic.jpg"><b>ميكانيكا</b><p>ورش عربيات وتكاتك</p></div>
-<div class=card onclick="show('shoes')"><img src="/images/shoes.jpg"><b>أحذية وشنط</b><p>جزم وشنط</p></div>
-<div class=card onclick="show('gaming')"><img src="/images/gaming.jpg"><b>بلايستيشن</b><p>بلايستيشن وسايبر</p></div>
+<div class=card onclick="show('doctors')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/doctor.jpg"><b>دكاترة</b><p>دكاترة برهمتوش</p></div>
+<div class=card onclick="show('tuk')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/tuk.jpg"><b>سواقين التكاتك</b><p>تكاتك برهمتوش</p></div>
+<div class=card onclick="show('shops')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/shop.jpg"><b>محلات</b><p>محلات برهمتوش</p></div>
+<div class=card onclick="show('jobs')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/job.jpg"><b>شغل</b><p>شغل ووظايف</p></div>
+<div class=card onclick="show('news')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/news.jpg"><b>أخبار البلد</b><p>اخبار برهمتوش</p></div>
+<div class=card onclick="show('pharmacy')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/pharmacy.jpg"><b>صيدليات</b><p>صيدليات برهمتوش</p></div>
+<div class=card onclick="show('workers')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/workers.jpg"><b>صنايعية</b><p>سباك، كهربائي، نجار</p></div>
+<div class=card onclick="show('teachers')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/teacher.jpg"><b>مدرسين</b><p>مدرسين ودروس برهمتوش</p></div>
+<div class=card onclick="show('restaurants')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/restaurant.jpg"><b>مطاعم وأكل</b><p>مطاعم برهمتوش</p></div>
+<div class=card onclick="show('barbers')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/barber.jpg"><b>حلاقين وكوافيرات</b><p>حلاقين برهمتوش</p></div>
+<div class=card onclick="show('mobiles')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/mobile.jpg"><b>موبايلات</b><p>بيع وصيانة موبايلات</p></div>
+<div class=card onclick="show('bakeries')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/bakery.jpg"><b>مخابز وأفران</b><p>عيش ومخبوزات</p></div>
+<div class=card onclick="show('clothes')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/clothes.jpg"><b>محلات لبس</b><p>لبس رجالي وحريمي واطفال</p></div>
+<div class=card onclick="show('vets')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/vet.jpg"><b>بيطري</b><p>دكاترة بهايم وطيور</p></div>
+<div class=card onclick="show('nurseries')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/nursery.jpg"><b>حضانات</b><p>حضانات واطفال</p></div>
+<div class=card onclick="show('cafes')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/cafe.jpg"><b>كافيهات وعصير</b><p>قهاوي وكافيهات</p></div>
+<div class=card onclick="show('carwash')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/carwash.jpg"><b>مغسلة سيارات</b><p>غسيل عربيات وتكاتك</p></div>
+<div class=card onclick="show('studios')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/studio.jpg"><b>ستوديو تصوير</b><p>تصوير افراح وبطايق</p></div>
+<div class=card onclick="show('attar')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/attar.jpg"><b>عطارة</b><p>عطارة واعشاب</p></div>
+<div class=card onclick="show('gold')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/gold.jpg"><b>محلات دهب</b><p>دهب وفضة</p></div>
+<div class=card onclick="show('libraries')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/library.jpg"><b>مكتبات</b><p>كتب وادوات مدرسية</p></div>
+<div class=card onclick="show('mechanics')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/mechanic.jpg"><b>ميكانيكا</b><p>ورش عربيات وتكاتك</p></div>
+<div class=card onclick="show('shoes')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/shoes.jpg"><b>أحذية وشنط</b><p>جزم وشنط</p></div>
+<div class=card onclick="show('gaming')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/gaming.jpg"><b>بلايستيشن</b><p>بلايستيشن وسايبر</p></div>
 </div>
 <div class=form id=add>
 <h3>سجل خدمتك مجانا 📝</h3>
