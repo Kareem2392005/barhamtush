@@ -4,9 +4,9 @@ app.use(express.json());
 app.use(express.static(__dirname));
 app.use(express.urlencoded({extended:true}));
 
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwamCmEnK70XDh8g74BqOpfzBPent7xKsHqav4j-fdTUmqcDYlE1hzwDbeZ9IhiEMkn/exec';
+// حماية: الشيت في متغير سري في Vercel
+const SHEET_URL = process.env.SHEET_URL || 'https://script.google.com/macros/s/AKfycbwamCmEnK70XDh8g74BqOpfzBPent7xKsHqav4j-fdTUmqcDYlE1hzwDbeZ9IhiEMkn/exec';
 
-// ===== البيانات من جوجل شيت =====
 app.get('/api/data', async (req,res)=>{
   try{
     let r = await fetch(SHEET_URL);
@@ -38,11 +38,13 @@ app.post('/api/reset-password', async (req,res)=>{
   res.json(d);
 });
 
-// ===== صفحة الدخول لوحدها =====
+// ===== صفحة الدخول =====
 app.get('/login', (req,res)=>{
 res.send(`
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دخول | برهمتوش</title>
-<style>*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#0b2f23;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}.box{background:#123f2f;padding:30px;border-radius:20px;width:100%;max-width:420px;text-align:center}.box h1{margin:0 0 5px}.box p{opacity:.8}.box input{width:100%;padding:14px;border-radius:12px;border:0;margin-bottom:12px;font-size:16px}.box button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;background:#f2c14e;color:#0b2f23;margin-bottom:10px}.box a{color:#f2c14e;text-decoration:none;display:block;margin-top:15px}</style></head><body>
+<meta name="copyright" content="Barhamtush - All Rights Reserved 2026">
+<style>*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#0b2f23;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff;-webkit-user-select:none;user-select:none}.box{background:#123f2f;padding:30px;border-radius:20px;width:100%;max-width:420px;text-align:center}.box h1{margin:0 0 5px}.box p{opacity:.8}.box input{width:100%;padding:14px;border-radius:12px;border:0;margin-bottom:12px;font-size:16px}.box button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;background:#f2c14e;color:#0b2f23;margin-bottom:10px}.box a{color:#f2c14e;text-decoration:none;display:block;margin-top:15px}</style></head><body>
+<!-- © 2026 Barhamtush | Do Not Copy -->
 <div class=box><h1>برهمتوش 💚</h1><p id=subTitle>دخول لحسابك</p>
 <div id=regBox style="display:none"><input id=logName placeholder="الاسم"><input id=logSecurity placeholder="كلمة أمان - افتكرها كويس، مثلا اسم والدتك"></div>
 <input id=logPhone placeholder="رقم الموبايل">
@@ -54,6 +56,10 @@ res.send(`
 <a href="/">⬅ رجوع للرئيسية</a>
 </div>
 <script>
+document.addEventListener('contextmenu', e=>e.preventDefault());
+document.addEventListener('keydown', e=>{
+  if(e.key==='F12' || (e.ctrlKey && e.shiftKey && (e.key==='I'||e.key==='J'||e.key==='C')) || (e.ctrlKey && (e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))) e.preventDefault();
+});
 function showRegister(){
   document.getElementById('regBox').style.display='block';
   document.getElementById('logName').style.display='block';
@@ -130,13 +136,15 @@ function contactAdmin(){
 `);
 });
 
+// ===== الرئيسية =====
 app.get('/', (req,res)=>{
 res.send(`
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>برهمتوش | barahmtush.eg</title>
+<meta name="copyright" content="Barhamtush - All Rights Reserved 2026">
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%);color:#222}
+body{margin:0;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%);color:#222;-webkit-user-select:none;user-select:none}
 header{background:#0b2f23;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 header b{font-size:18px;line-height:1;white-space:nowrap} header b span{color:#f2c14e;font-size:14px}
 header a{color:#0b2f23;background:#f2c14e;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px;line-height:1;white-space:nowrap;display:flex;align-items:center}
@@ -144,7 +152,7 @@ header a{color:#0b2f23;background:#f2c14e;padding:6px 12px;border-radius:20px;fo
 .hero h1{font-size:42px;margin:0} .hero p{font-size:18px;opacity:.9}
 .wrap{padding:20px 5%;background:linear-gradient(180deg,#d6ead0 0%,#fdf8e7 100%)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin:20px 0}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:12px;pointer-events:none}
 .card{transition:transform .3s ease, box-shadow .3s ease; cursor:pointer}
 .card:hover{transform:scale(1.06) translateY(-5px); box-shadow:0 12px 25px rgba(0,0,0,.25)}
 .item{background:#fff;padding:14px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -153,7 +161,7 @@ header a{color:#0b2f23;background:#f2c14e;padding:6px 12px;border-radius:20px;fo
 .item a{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;margin-top:8px;text-decoration:none}
 .form{background:#0b2f23;padding:22px;border-radius:18px;margin-top:20px}
 .form h3{color:#f2c14e}
-.form input,.form select,.form textarea{background:#fff;color:#0b2f23;border:0;border-radius:12px;padding:13px;width:100%;display:block;margin-bottom:12px}
+.form input,.form select,.form textarea{background:#fff;color:#0b2f23;border:0;border-radius:12px;padding:13px;width:100%;display:block;margin-bottom:12px;-webkit-user-select:text;user-select:text}
 .form textarea{min-height:70px}
 .form button{background:#f2c14e;color:#0b2f23;border:0;padding:14px;border-radius:12px;font-weight:900;width:100%;cursor:pointer}
 .form{overflow:visible}
@@ -162,6 +170,7 @@ header a{color:#0b2f23;background:#f2c14e;padding:6px 12px;border-radius:20px;fo
 .form select option{padding:12px;background:#fff;color:#0b2f23}
 footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:30px}
 </style></head><body>
+<!-- © 2026 Barhamtush | Do Not Copy - barahmtush.eg -->
 <header><b>برهمتوش <span>| barahmtush.eg</span></b><div id=headerBtns style="display:flex;gap:6px;align-items:center"><a href="#add">+ سجل</a><a id=loginBtn href="/login" style="background:#fff;color:#0b2f23">دخول 👤</a></div></header>
 <div class=hero><div><h1>برهمتوش 💚</h1><p>كل خدمات بلدنا في مكان واحد - دكاترة، محلات، تكاتك، شغل وأخبار</p></div></div>
 <div class=wrap>
@@ -176,7 +185,7 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 <div class=grid>
 <div class=card onclick="show('doctors')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/doctor.jpg"><b>دكاترة</b><p>دكاترة برهمتوش</p></div>
 <div class=card onclick="show('tuk')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/tuk.jpg"><b>سواقين التكاتك</b><p>تكاتك برهمتوش</p></div>
-<div class=card onclick="show('shops')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/shop.jpg"><b>محلات</b><p>محلات برهمتوش</p></div>
+<div class=card onclick="show('shops')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/shop2.jpg"><b>محلات</b><p>محلات برهمتوش</p></div>
 <div class=card onclick="show('jobs')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/job.jpg"><b>شغل</b><p>شغل ووظايف</p></div>
 <div class=card onclick="show('news')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/news.jpg"><b>أخبار البلد</b><p>اخبار برهمتوش</p></div>
 <div class=card onclick="show('pharmacy')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/pharmacy.jpg"><b>صيدليات</b><p>صيدليات برهمتوش</p></div>
@@ -211,8 +220,15 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 </div>
 </div>
 </div>
-<footer>برهمتوش - صنع بحب لأهل البلد 💚 | 2026</footer>
+<footer>برهمتوش - صنع بحب لأهل البلد 💚 | © 2026 جميع الحقوق محفوظة | barahmtush.eg</footer>
+<div style="display:none">Barhamtush - Do Not Copy - barahmtush.eg - 2026</div>
 <script>
+// حماية برهمتوش
+document.addEventListener('contextmenu', e=>e.preventDefault());
+document.addEventListener('keydown', e=>{
+  if(e.key==='F12' || (e.ctrlKey && e.shiftKey && (e.key==='I'||e.key==='J'||e.key==='C')) || (e.ctrlKey && (e.key==='u'||e.key==='U'||e.key==='s'||e.key==='S'))) e.preventDefault();
+});
+document.addEventListener('copy', e=>e.preventDefault());
 let DATA = { doctors:[], shops:[], tuk:[], jobs:[], news:[], pharmacy:[], workers:[], teachers:[], mobiles:[], restaurants:[], barbers:[], bakeries:[], clothes:[], mechanics:[], vets:[], nurseries:[], cafes:[], carwash:[], studios:[], attar:[], gold:[], libraries:[], shoes:[], gaming:[] };
 let currentCat = 'doctors';
 let isAdding = false;
@@ -230,7 +246,6 @@ function show(k){
   let titles={ doctors:'دكاترة برهمتوش 🩺',shops:'محلات برهمتوش 🛒', tuk:'سواقين التكاتك 🛺',jobs:'شغل ووظايف 💼', news:'أخبار البلد 📰',mechanics:'ميكانيكيين 🛠️', pharmacy:'صيدليات 💊',workers:'صنايعية 🧰', teachers:'مدرسين 📚',mobiles:'موبايلات 📱', restaurants:'مطاعم 🍽️',barbers:'حلاقين 💈', bakeries:'مخابز 🍞',clothes:'محلات لبس 👕', vets:'دكاترة بيطري 🐾',nurseries:'حضانات 🍼', cafes:'كافيهات ☕',carwash:'مغسلة سيارات 🚗', studios:'ستوديو تصوير 📸',attar:'عطارة 🌿', gold:'محلات دهب 💍',libraries:'مكتبات 📖', shoes:'أحذية وشنط 👟',gaming:'بلايستيشن 🎮'};
   let addLabels={ doctors:'+ سجل كدكتور هنا 🩺', tuk:'+ سجل كسواق توكتوك هنا 🛺', shops:'+ سجل محلك هنا 🛒', jobs:'+ سجل شغل هنا 💼', news:'+ سجل خبر هنا 📰', pharmacy:'+ سجل صيدلية هنا 💊', workers:'+ سجل كصنايعي هنا 🧰', teachers:'+ سجل كمدرس هنا 📚', mobiles:'+ سجل محل موبايلات هنا 📱', restaurants:'+ سجل مطعمك هنا 🍽️', barbers:'+ سجل كحلاق هنا 💈', bakeries:'+ سجل مخبزك هنا 🍞', clothes:'+ سجل محل لبس هنا 👕', vets:'+ سجل كدكتور بيطري هنا 🐾', nurseries:'+ سجل حضانة هنا 🍼', cafes:'+ سجل كافيه هنا ☕', carwash:'+ سجل مغسلة هنا 🚗', studios:'+ سجل ستوديو هنا 📸', attar:'+ سجل عطارة هنا 🌿', gold:'+ سجل محل دهب هنا 💍', libraries:'+ سجل مكتبة هنا 📖', mechanics:'+ سجل كميكانيكي هنا 🛠️', shoes:'+ سجل محل أحذية هنا 👟', gaming:'+ سجل بلايستيشن هنا 🎮'};
   let arr = DATA[k]||[];
-  // حماية من التكرار في العرض: لو واحد متسجل مرتين، اظهره مرة واحدة بس
   let seen = new Set();
   arr = arr.filter(x=>{
     let key = ((x.phone||'') + '|' + (x.title||x.name||'')).trim();
@@ -259,7 +274,6 @@ async function addData(){
   let body={cat:document.getElementById('cat').value, name:document.getElementById('name').value.trim(), phone:document.getElementById('phone').value.trim(), text:document.getElementById('text').value};
   if(!body.name){alert('اكتب الاسم الاول');return;}
   if(!body.phone){alert('اكتب رقم الموبايل');return;}
-  // حماية: لو نفس الرقم متسجل قبل كده في نفس القسم
   let exists = (DATA[body.cat]||[]).some(x => (x.phone||'').trim() == body.phone);
   if(exists){ alert('انت متسجل قبل كده في القسم ده يا بطل 😅'); return; }
   isAdding = true;
@@ -275,5 +289,4 @@ async function addData(){
 `);
 });
 
-// مهم لـ Vercel - متشغلش السيرفر هنا، Vercel هو اللي هيشغله
 module.exports = app;
