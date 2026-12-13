@@ -185,7 +185,7 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 <div class=grid>
 <div class=card onclick="show('doctors')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/doctor.jpg"><b>دكاترة</b><p>دكاترة برهمتوش</p></div>
 <div class=card onclick="show('tuk')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/tuk.jpg"><b>سواقين التكاتك</b><p>تكاتك برهمتوش</p></div>
-<div class=card onclick="show('shops')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/shop2.jpg"><b>محلات</b><p>محلات برهمتوش</p></div>
+<div class=card onclick="show('shops')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/shop.jpg"><b>محلات</b><p>محلات برهمتوش</p></div>
 <div class=card onclick="show('jobs')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/job.jpg"><b>شغل</b><p>شغل ووظايف</p></div>
 <div class=card onclick="show('news')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/news.jpg"><b>أخبار البلد</b><p>اخبار برهمتوش</p></div>
 <div class=card onclick="show('pharmacy')"><img src="https://raw.githubusercontent.com/Kareem2392005/barhamtush/main/images/pharmacy.jpg"><b>صيدليات</b><p>صيدليات برهمتوش</p></div>
