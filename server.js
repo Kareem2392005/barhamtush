@@ -207,7 +207,7 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 <input id=name placeholder="الاسم / اسم المحل">
 <input id=phone placeholder="رقم الموبايل">
 <textarea id=text placeholder="التفاصيل - العنوان - المواعيد"></textarea>
-<button onclick="addData()">سجل دلوقتي ✅</button>
+<button id=addBtn onclick="addData()">سجل دلوقتي ✅</button>
 </div>
 </div>
 </div>
@@ -215,6 +215,7 @@ footer{background:#0b2f23;color:#fff;text-align:center;padding:18px;margin-top:3
 <script>
 let DATA = { doctors:[], shops:[], tuk:[], jobs:[], news:[], pharmacy:[], workers:[], teachers:[], mobiles:[], restaurants:[], barbers:[], bakeries:[], clothes:[], mechanics:[], vets:[], nurseries:[], cafes:[], carwash:[], studios:[], attar:[], gold:[], libraries:[], shoes:[], gaming:[] };
 let currentCat = 'doctors';
+let isAdding = false;
 fetch('/api/data').then(r=>r.json()).then(d=>{DATA={...DATA, ...d};}).catch(()=>{});
 let savedUser = JSON.parse(localStorage.getItem('user')||'null');
 if(savedUser){
@@ -229,6 +230,14 @@ function show(k){
   let titles={ doctors:'دكاترة برهمتوش 🩺',shops:'محلات برهمتوش 🛒', tuk:'سواقين التكاتك 🛺',jobs:'شغل ووظايف 💼', news:'أخبار البلد 📰',mechanics:'ميكانيكيين 🛠️', pharmacy:'صيدليات 💊',workers:'صنايعية 🧰', teachers:'مدرسين 📚',mobiles:'موبايلات 📱', restaurants:'مطاعم 🍽️',barbers:'حلاقين 💈', bakeries:'مخابز 🍞',clothes:'محلات لبس 👕', vets:'دكاترة بيطري 🐾',nurseries:'حضانات 🍼', cafes:'كافيهات ☕',carwash:'مغسلة سيارات 🚗', studios:'ستوديو تصوير 📸',attar:'عطارة 🌿', gold:'محلات دهب 💍',libraries:'مكتبات 📖', shoes:'أحذية وشنط 👟',gaming:'بلايستيشن 🎮'};
   let addLabels={ doctors:'+ سجل كدكتور هنا 🩺', tuk:'+ سجل كسواق توكتوك هنا 🛺', shops:'+ سجل محلك هنا 🛒', jobs:'+ سجل شغل هنا 💼', news:'+ سجل خبر هنا 📰', pharmacy:'+ سجل صيدلية هنا 💊', workers:'+ سجل كصنايعي هنا 🧰', teachers:'+ سجل كمدرس هنا 📚', mobiles:'+ سجل محل موبايلات هنا 📱', restaurants:'+ سجل مطعمك هنا 🍽️', barbers:'+ سجل كحلاق هنا 💈', bakeries:'+ سجل مخبزك هنا 🍞', clothes:'+ سجل محل لبس هنا 👕', vets:'+ سجل كدكتور بيطري هنا 🐾', nurseries:'+ سجل حضانة هنا 🍼', cafes:'+ سجل كافيه هنا ☕', carwash:'+ سجل مغسلة هنا 🚗', studios:'+ سجل ستوديو هنا 📸', attar:'+ سجل عطارة هنا 🌿', gold:'+ سجل محل دهب هنا 💍', libraries:'+ سجل مكتبة هنا 📖', mechanics:'+ سجل كميكانيكي هنا 🛠️', shoes:'+ سجل محل أحذية هنا 👟', gaming:'+ سجل بلايستيشن هنا 🎮'};
   let arr = DATA[k]||[];
+  // حماية من التكرار في العرض: لو واحد متسجل مرتين، اظهره مرة واحدة بس
+  let seen = new Set();
+  arr = arr.filter(x=>{
+    let key = ((x.phone||'') + '|' + (x.title||x.name||'')).trim();
+    if(seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   document.getElementById('homeView').style.display='none';
   document.getElementById('catView').style.display='block';
   document.getElementById('catTitle').innerText = titles[k]||k;
@@ -246,10 +255,20 @@ function goAdd(){
 }
 function backHome(){ document.getElementById('catView').style.display='none'; document.getElementById('homeView').style.display='block'; window.scrollTo(0,0); }
 async function addData(){
-  let body={cat:document.getElementById('cat').value, name:document.getElementById('name').value, phone:document.getElementById('phone').value, text:document.getElementById('text').value};
+  if(isAdding) return;
+  let body={cat:document.getElementById('cat').value, name:document.getElementById('name').value.trim(), phone:document.getElementById('phone').value.trim(), text:document.getElementById('text').value};
   if(!body.name){alert('اكتب الاسم الاول');return;}
-  await fetch('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  alert('تم التسجيل بنجاح ✅'); location.reload();
+  if(!body.phone){alert('اكتب رقم الموبايل');return;}
+  // حماية: لو نفس الرقم متسجل قبل كده في نفس القسم
+  let exists = (DATA[body.cat]||[]).some(x => (x.phone||'').trim() == body.phone);
+  if(exists){ alert('انت متسجل قبل كده في القسم ده يا بطل 😅'); return; }
+  isAdding = true;
+  let btn = document.getElementById('addBtn');
+  if(btn){ btn.innerText = 'جارى التسجيل... ⏳'; btn.disabled = true; }
+  try{
+    await fetch('/api/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    alert('تم التسجيل بنجاح ✅'); location.reload();
+  }catch(e){ isAdding = false; if(btn){ btn.innerText = 'سجل دلوقتي ✅'; btn.disabled = false; } alert('حصل مشكلة، جرب تاني'); }
 }
 </script>
 </body></html>
